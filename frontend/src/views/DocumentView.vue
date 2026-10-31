@@ -169,16 +169,11 @@
                     <!-- 格式设置 / 表格列编辑 -->
                     <section class="panel-scroll" v-show="activeTab === 'format'">
                         <format-panel :format-style="formatStyle"
-                                      @close="activeTab = 'document'"
-                                      @save="saveFormatStyle"
-                                      @cancel="cancelFormatStyle"
                                       @reset="resetFormatStyle"/>
 
                         <column-panel :all-columns="allColumns"
                                       :default-columns="defaultColumns"
                                       :placeholder-map="placeholderMap"
-                                      @close="activeTab = 'document'"
-                                      @save="changeColumns"
                                       @reset="reloadColumns"/>
                     </section>
                 </div>
@@ -238,7 +233,6 @@ const docxDocSlotRef = ref(null)
 let docxHostEl = null
 
 const formatStyle = ref(deepCopy(DEFAULT_FORMAT_STYLE))
-const savedFormatStyle = ref(deepCopy(DEFAULT_FORMAT_STYLE))
 const asideWidth = ref(Number(localStorage.getItem(ASIDE_STORAGE_KEY)) || 300)
 
 const zoomScale = computed(() => zoom.value / 100)
@@ -523,6 +517,9 @@ function saveColumnConfig() {
     }))
 }
 
+// 列配置即时生效：编辑/勾选/拖拽后自动持久化
+watch([allColumns, defaultColumns], () => saveColumnConfig(), {deep: true})
+
 function buildPlaceholderMap(columns) {
     const map = {}
     columns.forEach(item => {
@@ -531,18 +528,9 @@ function buildPlaceholderMap(columns) {
     return map
 }
 
-function changeColumns({allColumns: columns, defaultColumns: defaults}) {
-    allColumns.value = columns
-    defaultColumns.value = defaults
-    saveColumnConfig()
-    showMessage('success', '表格列已更新')
-}
-
 function reloadColumns() {
     getTableColumns()
-}
-
-// ==================== 文档格式 ====================
+}// ==================== 文档格式 ====================
 
 function initFormatStyle() {
     let saved = null
@@ -552,7 +540,6 @@ function initFormatStyle() {
         saved = null
     }
     formatStyle.value = mergeFormatStyle(saved)
-    savedFormatStyle.value = deepCopy(formatStyle.value)
 }
 
 function mergeFormatStyle(saved) {
@@ -567,22 +554,13 @@ function mergeFormatStyle(saved) {
     }
 }
 
-function saveFormatStyle() {
-    savedFormatStyle.value = deepCopy(formatStyle.value)
+// 格式配置即时生效：编辑后自动持久化
+watch(formatStyle, () => {
     localStorage.setItem('DbSnap:formatStyle', JSON.stringify(formatStyle.value))
-    showMessage('success', '文档格式已保存')
-    activeTab.value = 'document'
-}
-
-function cancelFormatStyle() {
-    formatStyle.value = deepCopy(savedFormatStyle.value)
-    activeTab.value = 'document'
-}
+}, {deep: true})
 
 function resetFormatStyle() {
     formatStyle.value = deepCopy(DEFAULT_FORMAT_STYLE)
-    savedFormatStyle.value = deepCopy(DEFAULT_FORMAT_STYLE)
-    localStorage.setItem('DbSnap:formatStyle', JSON.stringify(formatStyle.value))
     showMessage('success', '已恢复默认格式')
 }
 

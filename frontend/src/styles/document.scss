@@ -861,25 +861,6 @@
     color: var(--ds-text-faint);
     margin-top: 3px;
   }
-
-  .panel-card__close {
-    width: 28px;
-    height: 28px;
-    border: none;
-    background: none;
-    border-radius: 6px;
-    color: var(--ds-text-faint);
-    cursor: pointer;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    transition: all 0.15s;
-
-    &:hover {
-      background: var(--ds-border-light);
-      color: var(--ds-text);
-    }
-  }
 }
 
 .panel-card__body {
@@ -887,18 +868,6 @@
   display: flex;
   flex-direction: column;
   gap: 14px;
-}
-
-.panel-card__footer {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  padding: 12px 20px 16px;
-  border-top: 1px solid var(--ds-border-light);
-
-  .footer-spacer {
-    flex: 1;
-  }
 }
 
 /* 文档格式 */
