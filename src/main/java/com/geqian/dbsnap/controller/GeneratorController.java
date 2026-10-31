@@ -1,6 +1,7 @@
 package com.geqian.dbsnap.controller;
 
 import com.geqian.dbsnap.common.ResponseResult;
+import com.geqian.dbsnap.common.bo.TableInfo;
 import com.geqian.dbsnap.common.dto.TableSelectDto;
 import com.geqian.dbsnap.common.dto.TargetTableDto;
 import com.geqian.dbsnap.common.vo.ColumnsVo;
@@ -32,6 +33,30 @@ public class GeneratorController {
     @PostMapping("/pdf/preview")
     public void preview(@RequestBody TargetTableDto targetTableDto, HttpServletResponse response) throws Exception {
         generatorService.preview(targetTableDto, response);
+    }
+
+
+    @PostMapping("/word/preview")
+    public void previewWord(@RequestBody TargetTableDto targetTableDto, HttpServletResponse response) throws Exception {
+        generatorService.previewWord(targetTableDto, response);
+    }
+
+
+    @PostMapping("/preview/data")
+    public ResponseResult<List<TableInfo>> previewData(@RequestBody TargetTableDto targetTableDto) {
+        return generatorService.previewData(targetTableDto);
+    }
+
+
+    @PostMapping("/html/preview")
+    public void previewHtml(@RequestBody TargetTableDto targetTableDto, HttpServletResponse response) throws Exception {
+        generatorService.previewHtml(targetTableDto, response);
+    }
+
+
+    @PostMapping("/markdown/preview")
+    public void previewMarkdown(@RequestBody TargetTableDto targetTableDto, HttpServletResponse response) throws Exception {
+        generatorService.previewMarkdown(targetTableDto, response);
     }
 
 

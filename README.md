@@ -373,6 +373,10 @@ public class MySQLInterceptor implements ResultSetInterceptor<TableStructure> {
 
 ## 更新日志
 
+**2026-10-27**
+- 新增 Word、Markdown、HTML 文档在线预览
+- 新增文档格式选择器，预览/下载按所选格式一键操作
+
 **2025-03-03**
 - 新增自定义列名输出顺序
 

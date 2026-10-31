@@ -11,6 +11,7 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.ResponseBody;
 
 import javax.annotation.Resource;
+import java.util.Map;
 
 /**
  * @author geqian
@@ -26,13 +27,13 @@ public class ConnectionController {
     @GetMapping("/")
     public String index() {
         DruidConnectionManager.clearDatasource();
-        return "index";
+        return "forward:/index.html";
     }
 
 
     @GetMapping("/document")
     public String generator() {
-        return "document";
+        return "forward:/index.html";
     }
 
 
@@ -46,5 +47,11 @@ public class ConnectionController {
     @PostMapping(value = "/dataSource/connection")
     public ResponseResult<String> connection(@RequestBody AbstractDataSourceProperties properties) {
         return connectionService.connection(properties);
+    }
+
+    @ResponseBody
+    @GetMapping(value = "/dataSource/info")
+    public ResponseResult<Map<String, String>> getDataSourceInfo() {
+        return connectionService.getDataSourceInfo();
     }
 }

@@ -61,6 +61,76 @@ public class GeneratorServiceImpl implements GeneratorService {
 
     @SneakyThrows(Exception.class)
     @Override
+    public ResponseResult<List<TableInfo>> previewData(TargetTableDto targetTableDto) {
+        List<TreeNode> treeNodeList = targetTableDto.getDataList();
+        if (CollectionUtils.isEmpty(treeNodeList)) {
+            return ResponseResult.success(Collections.emptyList());
+        }
+        //过滤出全部 Schema节点
+        List<TreeNode> schemaNodes = treeNodeList.stream().filter(TreeNode::isSchemaNode).collect(Collectors.toList());
+
+        List<TableInfo> tableInfoList = new ArrayList<>();
+        for (TreeNode schemaNode : schemaNodes) {
+            //过滤出指定 Schema节点下的全部 table节点
+            List<TreeNode> tableNodes = treeNodeList.stream()
+                    .filter(data -> !data.isSchemaNode() && Objects.equals(data.getParentNodeId(), schemaNode.getNodeId()))
+                    .collect(Collectors.toList());
+
+            List<Future<TableInfo>> futureList = new ArrayList<>();
+            for (TreeNode tableNode : tableNodes) {
+                String tableName = tableNode.getLabelName();
+                String tableComment = tableNode.getDescription();
+                String schemaName = schemaNode.getLabelName();
+                futureList.add(threadPoolExecutor.submit(() -> {
+                    TableInfo tableInfo = new TableInfo();
+                    TableDefinition tableDefinition = new TableDefinition(tableName, tableComment);
+                    tableInfo.setTableDefinition(tableDefinition);
+                    tableInfo.setDataList(databaseMapper.getTableStructureList(schemaName, tableName));
+                    return tableInfo;
+                }));
+            }
+            for (Future<TableInfo> future : futureList) {
+                tableInfoList.add(future.get());
+            }
+        }
+        return ResponseResult.success(tableInfoList);
+    }
+
+
+    @SneakyThrows(Exception.class)
+    @Override
+    public void previewWord(TargetTableDto targetTableDto, HttpServletResponse response) {
+        try (OutputStream out = response.getOutputStream()) {
+            response.setHeader("content-type", "application/vnd.openxmlformats-officedocument.wordprocessingml.document");
+            buildWordDocument(targetTableDto, out);
+        }
+    }
+
+
+    @SneakyThrows(Exception.class)
+    @Override
+    public void previewHtml(TargetTableDto targetTableDto, HttpServletResponse response) {
+        try (OutputStream out = response.getOutputStream()) {
+            response.setCharacterEncoding("UTF-8");
+            response.setHeader("content-type", "text/html;charset=UTF-8");
+            buildHtmlDocument(targetTableDto, out);
+        }
+    }
+
+
+    @SneakyThrows(Exception.class)
+    @Override
+    public void previewMarkdown(TargetTableDto targetTableDto, HttpServletResponse response) {
+        try (OutputStream out = response.getOutputStream()) {
+            response.setCharacterEncoding("UTF-8");
+            response.setHeader("content-type", "text/markdown;charset=UTF-8");
+            buildMdDocument(targetTableDto, out);
+        }
+    }
+
+
+    @SneakyThrows(Exception.class)
+    @Override
     public void downloadPdf(TargetTableDto targetTableDto, HttpServletResponse response) {
         preview(targetTableDto, response);
     }
@@ -146,7 +216,8 @@ public class GeneratorServiceImpl implements GeneratorService {
 
         Class<? extends TableStructure> classType = TableStructureFactory.getType(dbType);
 
-        List<Field> fields = ReflectionUtils.getFieldAllContainSuperclass(classType, field -> true);
+        // 只取带 @TableField 的列字段，跳过类中的静态常量等非列属性
+        List<Field> fields = ReflectionUtils.getFieldAllContainSuperclass(classType, field -> field.isAnnotationPresent(TableField.class));
 
         List<FieldDefinition> fieldDefinitions = fields.stream()
                 .sorted(Comparator.comparingInt(field -> field.getAnnotation(TableField.class).order()))
@@ -188,19 +259,20 @@ public class GeneratorServiceImpl implements GeneratorService {
             String tableFormat = formatStyle.getTable().getFormat();
             int tableFontSize = formatStyle.getTable().getFontSize();
             Boolean tableBold = formatStyle.getTable().getBold();
-            WordStyle.Font calibri = WordStyle.Font.fontFamily("Calibri");
+            WordStyle.Font calibri = WordStyle.Font.fontFamily("Calibri", "等线");
             WordStyle.Font titleFontSize = WordStyle.Font.fontSize(databaseFontSize);
             WordStyle.Font tableNameFontSize = WordStyle.Font.fontSize(tableFontSize);
             WordStyle.Font cellFontSize = WordStyle.Font.fontSize(10);
 
             WordStyle.Paragraph notSpacing = WordStyle.Paragraph.spacing(0, 0);
             WordStyle.Paragraph spacing = WordStyle.Paragraph.spacing((int) (0.3 * tableFontSize), (int) (0.3 * tableFontSize));
+            WordStyle.Paragraph keepNext = new WordStyle.Paragraph(paragraph -> paragraph.setKeepNext(true));
 
             for (TreeNode schemaNode : schemaNodes) {
                 String schemaName = schemaNode.getLabelName();
                 if (StringUtils.hasText(databaseFormat)) {
                     String databaseName = databaseFormat.replace("${databaseName}", schemaName);
-                    wordBuilder.heading(databaseName, WordStyle.Heading.LEVEL_1, calibri, databaseBold ? WordStyle.Font.BOLD : null, titleFontSize, notSpacing);
+                    wordBuilder.heading(databaseName, WordStyle.Heading.LEVEL_1, calibri, databaseBold ? WordStyle.Font.BOLD : null, titleFontSize, notSpacing, keepNext);
                 }
                 //过滤出指定 Schema节点下的全部 table节点
                 List<TreeNode> tableNodes = treeNodeList.stream()
@@ -231,10 +303,10 @@ public class GeneratorServiceImpl implements GeneratorService {
                     TableDefinition tableDefinition = tableInfo.getTableDefinition();
                     if (StringUtils.hasText(tableFormat)) {
                         String tableName = tableFormat.replace("${tableName}", tableDefinition.getTableName()).replace("${description}", tableDefinition.getTableComment());
-                        wordBuilder.heading(tableName, WordStyle.Heading.LEVEL_2, calibri, tableBold ? WordStyle.Font.BOLD : WordStyle.Font.NOT_BOLD, tableNameFontSize, spacing);
+                        wordBuilder.heading(tableName, WordStyle.Heading.LEVEL_2, calibri, tableBold ? WordStyle.Font.BOLD : WordStyle.Font.NOT_BOLD, tableNameFontSize, spacing, keepNext);
                     }
                     wordBuilder.table(tableInfo.getDataList(), calibri, cellFontSize);
-                    wordBuilder.blankRow().blankRow();
+                    wordBuilder.blankRow();
                 }
             }
         }
@@ -311,7 +383,7 @@ public class GeneratorServiceImpl implements GeneratorService {
                         pdfBuilder.heading(tableName, PDFStyle.Heading.LEVEL_2, tableBold ? PDFStyle.Font.BOLD : PDFStyle.Font.NOT_BOLD, tableNameFontSize, paragraphSpacing);
                     }
                     pdfBuilder.table(tableInfo.getDataList(), cellFontSize);
-                    pdfBuilder.blankRow().blankRow();
+                    pdfBuilder.blankRow();
                 }
             }
         }

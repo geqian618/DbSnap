@@ -14,6 +14,8 @@ import org.springframework.stereotype.Service;
 import java.io.IOException;
 import java.io.InputStream;
 import java.nio.charset.StandardCharsets;
+import java.util.HashMap;
+import java.util.Map;
 
 /**
  * @author geqian
@@ -54,5 +56,14 @@ public class ConnectionServiceImpl implements ConnectionService {
             log.error("读取database-config.json出错：", e);
             return ResponseResult.success("success", "[]");
         }
+    }
+
+
+    @Override
+    public ResponseResult<Map<String, String>> getDataSourceInfo() {
+        AbstractDataSourceProperties properties = DruidConnectionManager.getDataSourceProperties();
+        Map<String, String> info = new HashMap<>();
+        info.put("type", properties == null ? "" : properties.getType());
+        return ResponseResult.success(info);
     }
 }

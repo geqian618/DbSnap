@@ -1,6 +1,7 @@
 package com.geqian.dbsnap.service;
 
 import com.geqian.dbsnap.common.ResponseResult;
+import com.geqian.dbsnap.common.bo.TableInfo;
 import com.geqian.dbsnap.common.dto.TableSelectDto;
 import com.geqian.dbsnap.common.dto.TargetTableDto;
 import com.geqian.dbsnap.common.vo.ColumnsVo;
@@ -16,6 +17,14 @@ import java.util.List;
 public interface GeneratorService {
 
     void preview(TargetTableDto targetTableDto, HttpServletResponse response);
+
+    ResponseResult<List<TableInfo>> previewData(TargetTableDto targetTableDto);
+
+    void previewWord(TargetTableDto targetTableDto, HttpServletResponse response);
+
+    void previewHtml(TargetTableDto targetTableDto, HttpServletResponse response);
+
+    void previewMarkdown(TargetTableDto targetTableDto, HttpServletResponse response);
 
     void downloadPdf(TargetTableDto targetTableDto, HttpServletResponse response);
 

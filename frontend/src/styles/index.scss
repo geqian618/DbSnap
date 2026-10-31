@@ -1,0 +1,107 @@
+/* ============ 全局基础 ============ */
+* {
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+    scrollbar-width: thin; /* 设置滚动条宽度 */
+    scrollbar-color: #888 #f1f1f1; /* 设置滑块和轨道的颜色 */
+}
+
+/* Element Plus 主题色统一为设计稿蓝色（复选框/滑块/按钮等） */
+:root {
+    --el-color-primary: #3b82f6;
+    --el-color-primary-light-3: #6ea3f8;
+    --el-color-primary-light-5: #9bc1fa;
+    --el-color-primary-light-7: #c8dffd;
+    --el-color-primary-light-8: #ddE9fe;
+    --el-color-primary-light-9: #eef4ff;
+    --el-color-primary-dark-2: #2563eb;
+}
+
+html, body, #app {
+    height: 100%;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+}
+
+.unselectable {
+    -webkit-user-select: none; /* Safari */
+    -moz-user-select: none; /* Firefox */
+    -ms-user-select: none; /* IE 10+ */
+    user-select: none; /* Standard syntax */
+}
+
+/* 赞赏码弹出框（传送至 body，全局生效） */
+.el-popover {
+    padding: 0;
+}
+
+/* ============ 连接页（样式限定在连接页作用域） ============ */
+.connect-page {
+    height: 100%;
+    /* 显式指定背景，避免深色模式浏览器将未设色的画布渲染为黑色 */
+    background: #ffffff;
+
+    .action-items {
+        padding-right: 30px;
+        height: 100px;
+        text-align: right;
+        display: flex;
+        align-items: center;
+        justify-content: right;
+
+        img {
+            margin-right: 20px;
+        }
+    }
+
+    .icon-grid {
+        padding: 0 50px;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 30px;
+        justify-content: flex-start;
+        align-items: center;
+        overflow-y: auto;
+    }
+
+    .icon-item {
+        text-overflow: ellipsis;
+        white-space: nowrap;
+        direction: rtl;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-evenly;
+        align-items: center;
+        font-size: 25px;
+        width: 200px;
+        height: 150px;
+        border-radius: 15px;
+
+        &:hover {
+            /* 鼠标移入时的样式 */
+            color: #299de5;
+            background-color: #f4f8fa;
+        }
+    }
+
+    .el-dialog {
+        scale: 0.85;
+
+        .el-dialog__body {
+            padding: 20px 20px;
+        }
+    }
+
+    .el-input {
+        width: 300px;
+    }
+
+    .el-form-item {
+        margin-left: 45px;
+        width: 560px;
+        user-select: none;
+    }
+}
