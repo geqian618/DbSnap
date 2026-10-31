@@ -16,15 +16,14 @@
                 <span class="brand-sub">数据库文档</span>
             </div>
 
-            <div class="topbar-search" :class="{focused: searchFocused}">
-                <el-icon class="search-icon" :size="15"><Search/></el-icon>
-                <input ref="searchInputRef" v-model="filterText" placeholder="搜索数据库、表或字段"
-                       spellcheck="false"
-                       @focus="searchFocused = true" @blur="searchFocused = false"/>
-                <span class="search-kbd">Ctrl K</span>
-            </div>
-
             <div class="topbar-actions">
+                <div class="topbar-search" :class="{focused: searchFocused}">
+                    <el-icon class="search-icon" :size="15"><Search/></el-icon>
+                    <input ref="searchInputRef" v-model="filterText" placeholder="搜索数据库、表或字段"
+                           spellcheck="false"
+                           @focus="searchFocused = true" @blur="searchFocused = false"/>
+                    <span class="search-kbd">Ctrl K</span>
+                </div>
                 <format-select v-model="documentType"/>
                 <button class="btn btn-outline" type="button" @click="preview(documentType)">预览文档</button>
                 <button class="btn btn-primary" type="button" @click="download(documentType)">
