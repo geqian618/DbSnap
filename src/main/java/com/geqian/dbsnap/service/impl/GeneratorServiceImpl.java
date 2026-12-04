@@ -52,6 +52,13 @@ public class GeneratorServiceImpl implements GeneratorService {
 
     private final Logger log = LoggerFactory.getLogger(GeneratorServiceImpl.class);
 
+    /**
+     * 注册内置宋体，PDF 与 Word 共用同一字体
+     */
+    static {
+        PDFBuilder.registerFont("fonts/simsun.ttc,0");
+    }
+
     @Resource
     private ThreadPoolExecutor threadPoolExecutor;
 
@@ -259,20 +266,21 @@ public class GeneratorServiceImpl implements GeneratorService {
             String tableFormat = formatStyle.getTable().getFormat();
             int tableFontSize = formatStyle.getTable().getFontSize();
             Boolean tableBold = formatStyle.getTable().getBold();
-            WordStyle.Font calibri = WordStyle.Font.fontFamily("Calibri", "等线");
+            // Word 与 PDF 统一使用宋体
+            WordStyle.Font songti = WordStyle.Font.fontFamily("SimSun", "宋体");
             WordStyle.Font titleFontSize = WordStyle.Font.fontSize(databaseFontSize);
             WordStyle.Font tableNameFontSize = WordStyle.Font.fontSize(tableFontSize);
             WordStyle.Font cellFontSize = WordStyle.Font.fontSize(10);
 
             WordStyle.Paragraph notSpacing = WordStyle.Paragraph.spacing(0, 0);
-            WordStyle.Paragraph spacing = WordStyle.Paragraph.spacing((int) (0.3 * tableFontSize), (int) (0.3 * tableFontSize));
+            WordStyle.Paragraph spacing = WordStyle.Paragraph.spacing((int) (0.5 * tableFontSize), (int) (0.5 * tableFontSize));
             WordStyle.Paragraph keepNext = new WordStyle.Paragraph(paragraph -> paragraph.setKeepNext(true));
 
             for (TreeNode schemaNode : schemaNodes) {
                 String schemaName = schemaNode.getLabelName();
                 if (StringUtils.hasText(databaseFormat)) {
                     String databaseName = databaseFormat.replace("${databaseName}", schemaName);
-                    wordBuilder.heading(databaseName, WordStyle.Heading.LEVEL_1, calibri, databaseBold ? WordStyle.Font.BOLD : null, titleFontSize, notSpacing, keepNext);
+                    wordBuilder.heading(databaseName, WordStyle.Heading.LEVEL_1, songti, databaseBold ? WordStyle.Font.BOLD : null, titleFontSize, notSpacing, keepNext);
                 }
                 //过滤出指定 Schema节点下的全部 table节点
                 List<TreeNode> tableNodes = treeNodeList.stream()
@@ -303,11 +311,12 @@ public class GeneratorServiceImpl implements GeneratorService {
                     TableDefinition tableDefinition = tableInfo.getTableDefinition();
                     if (StringUtils.hasText(tableFormat)) {
                         String tableName = tableFormat.replace("${tableName}", tableDefinition.getTableName()).replace("${description}", tableDefinition.getTableComment());
-                        wordBuilder.heading(tableName, WordStyle.Heading.LEVEL_2, calibri, tableBold ? WordStyle.Font.BOLD : WordStyle.Font.NOT_BOLD, tableNameFontSize, spacing, keepNext);
+                        wordBuilder.heading(tableName, WordStyle.Heading.LEVEL_2, songti, tableBold ? WordStyle.Font.BOLD : WordStyle.Font.NOT_BOLD, tableNameFontSize, spacing, keepNext);
                     }
-                    wordBuilder.table(tableInfo.getDataList(), calibri, cellFontSize);
+                    wordBuilder.table(tableInfo.getDataList(), songti, cellFontSize);
                     wordBuilder.blankRow();
                 }
+                wordBuilder.blankRow();
             }
         }
         wordBuilder.asOutputStream(outputStream);
@@ -336,13 +345,15 @@ public class GeneratorServiceImpl implements GeneratorService {
             int tableFontSize = formatStyle.getTable().getFontSize();
             Boolean tableBold = formatStyle.getTable().getBold();
 
+            PDFStyle.Font songti = PDFStyle.Font.fontFamily("SimSun");
+
             PDFStyle.Font titleFontSize = PDFStyle.Font.fontSize(databaseFontSize);
 
             PDFStyle.Font tableNameFontSize = PDFStyle.Font.fontSize(tableFontSize);
 
             PDFStyle.Font cellFontSize = PDFStyle.Font.fontSize(10);
 
-            PDFStyle.Paragraph paragraphSpacing = PDFStyle.Paragraph.spacing(0.3F, 0.3F);
+            PDFStyle.Paragraph paragraphSpacing = PDFStyle.Paragraph.spacing(0.5F, 0.5F);
 
             for (TreeNode schemaNode : schemaNodes) {
 
@@ -350,7 +361,7 @@ public class GeneratorServiceImpl implements GeneratorService {
 
                 if (StringUtils.hasText(databaseFormat)) {
                     String databaseName = databaseFormat.replace("${databaseName}", schemaName);
-                    pdfBuilder.heading(databaseName, PDFStyle.Heading.LEVEL_1, databaseBold ? PDFStyle.Font.BOLD : null, titleFontSize);
+                    pdfBuilder.heading(databaseName, PDFStyle.Heading.LEVEL_1, songti, databaseBold ? PDFStyle.Font.BOLD : null, titleFontSize);
                 }
 
                 //过滤出指定 Schema节点下的全部 table节点
@@ -380,11 +391,12 @@ public class GeneratorServiceImpl implements GeneratorService {
                     TableDefinition tableDefinition = tableInfo.getTableDefinition();
                     if (StringUtils.hasText(tableFormat)) {
                         String tableName = tableFormat.replace("${tableName}", tableDefinition.getTableName()).replace("${description}", tableDefinition.getTableComment());
-                        pdfBuilder.heading(tableName, PDFStyle.Heading.LEVEL_2, tableBold ? PDFStyle.Font.BOLD : PDFStyle.Font.NOT_BOLD, tableNameFontSize, paragraphSpacing);
+                        pdfBuilder.heading(tableName, PDFStyle.Heading.LEVEL_2, songti, tableBold ? PDFStyle.Font.BOLD : PDFStyle.Font.NOT_BOLD, tableNameFontSize, paragraphSpacing);
                     }
-                    pdfBuilder.table(tableInfo.getDataList(), cellFontSize);
+                    pdfBuilder.table(tableInfo.getDataList(), songti, cellFontSize);
                     pdfBuilder.blankRow();
                 }
+                pdfBuilder.blankRow();
             }
         }
         pdfBuilder.build();

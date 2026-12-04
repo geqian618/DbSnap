@@ -178,8 +178,8 @@ import FormatPanel from '../components/FormatPanel.vue'
 import ColumnPanel from '../components/ColumnPanel.vue'
 
 const DEFAULT_FORMAT_STYLE = {
-    database: {format: '数据库名称 ${databaseName}', fontSize: 25, bold: true},
-    table: {format: '${tableName} ${description}', fontSize: 20, bold: false},
+    database: {format: '数据库名称 ${databaseName}', fontSize: 20, bold: true},
+    table: {format: '${tableName} ${description}', fontSize: 14, bold: false},
     fileName: '数据库文档_yyyy-MM-dd'
 }
 const ASIDE_STORAGE_KEY = 'DbSnap:asideWidth'
@@ -667,55 +667,87 @@ function renderMarkdownPreview(markdown) {
 <head>
     <meta charset="UTF-8">
     <style>
-        body {
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
-            font-size: 14px;
-            line-height: 1.6;
-            color: #24292f;
-            max-width: 1000px;
-            margin: 0 auto;
-            padding: 24px 32px;
+        html {
+            font-size: 16px;
         }
-        h1, h2 {
-            border-bottom: 1px solid #eaecef;
+        body {
+            font-family: "Open Sans", "Clear Sans", "Helvetica Neue", Helvetica, "PingFang SC", "Microsoft YaHei", Arial, sans-serif;
+            color: #333;
+            line-height: 1.6;
+            max-width: 860px;
+            margin: 0 auto;
+            padding: 30px;
+        }
+        h1, h2, h3, h4, h5, h6 {
+            margin: 1rem 0;
+            font-weight: bold;
+            line-height: 1.4;
+        }
+        h1 {
+            font-size: 2.25em;
             padding-bottom: .3em;
+            border-bottom: 1px solid #eee;
+        }
+        h2 {
+            font-size: 1.75em;
+            padding-bottom: .3em;
+            border-bottom: 1px solid #eee;
+        }
+        h3 { font-size: 1.5em; }
+        h4 { font-size: 1.25em; }
+        h5 { font-size: 1em; }
+        h6 { font-size: 1em; color: #777; }
+        h1:first-child { margin-top: 0; }
+        p, blockquote, ul, ol, dl, table, pre {
+            margin: 0 0 1rem 0;
+        }
+        blockquote {
+            border-left: 4px solid #dfe2e5;
+            padding: 0 15px;
+            color: #777;
         }
         table {
             border-collapse: collapse;
             width: 100%;
-            margin: 8px 0 16px;
-            font-size: 13px;
+            padding: 0;
+            word-break: initial;
         }
-        th, td {
-            border: 1px solid #d0d7de;
-            padding: 6px 12px;
+        table tr { border-top: 1px solid #dfe2e5; }
+        table tr:nth-child(2n), thead { background-color: #f8f8f8; }
+        table tr th {
+            font-weight: bold;
+            border: 1px solid #dfe2e5;
+            border-bottom: 0;
+            padding: 6px 13px;
         }
-        th {
-            background: #f6f8fa;
+        table tr td {
+            border: 1px solid #dfe2e5;
+            padding: 6px 13px;
         }
-        blockquote {
-            margin: 8px 0;
-            padding: 0 1em;
-            color: #6a737d;
-            border-left: .25em solid #dfe2e5;
-        }
-        code {
-            font-family: Consolas, Menlo, monospace;
-            font-size: 85%;
-            background: rgba(175, 184, 193, .2);
-            padding: .2em .4em;
+        code, tt {
+            padding: 2px 4px;
+            background-color: #f8f8f8;
             border-radius: 3px;
+            font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, Courier, monospace;
+            font-size: .9em;
         }
         pre {
-            background: #f6f8fa;
-            padding: 12px;
-            border-radius: 4px;
+            background: #f8f8f8;
+            padding: 16px;
             overflow: auto;
         }
         pre code {
             background: none;
             padding: 0;
         }
+        a { color: #4183C4; text-decoration: none; }
+        hr {
+            height: 2px;
+            background-color: #e7e7e7;
+            border: 0;
+            margin: 16px 0;
+        }
+        img { max-width: 100%; }
     </style>
 </head>
 <body>${html}</body>

@@ -37,6 +37,7 @@
                    element-loading-spinner="el-icon-loading"
                    element-loading-background="rgba(0, 0, 0, 0.8)"
                    width="600px"
+                   :lock-scroll="false"
                    title="连接数据库"
                    destroy-on-close
                    @close="handleClose"

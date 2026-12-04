@@ -695,7 +695,7 @@
 /* ============ 文档预览 ============ */
 .preview-stage {
   height: 100%;
-  padding: 4px 20px 20px;
+  padding: 4px 20px;
   box-sizing: border-box;
 }
 
@@ -725,7 +725,7 @@
 
 .preview-frame {
   height: 100%;
-  border-radius: 10px;
+  border-radius: 6px;
   overflow: hidden;
   background: #ffffff;
   box-shadow: 0 1px 3px rgba(16, 24, 40, 0.08);
@@ -742,13 +742,18 @@
 .word-scroll {
   height: 100%;
   overflow: auto;
-  border-radius: 10px;
+  border-radius: 6px;
 
   /* docx 预览页面融入浅灰背景 */
   .docx-wrapper {
     background: transparent;
-    padding: 12px 0;
+    padding: 12px 0 0;
     box-sizing: border-box;
+
+    /* 去掉最后一页下方的多余间距 */
+    > section.docx:last-child {
+      margin-bottom: 0;
+    }
   }
 }
 

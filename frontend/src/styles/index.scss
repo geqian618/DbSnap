@@ -41,10 +41,20 @@ body {
 /* ============ 连接页（样式限定在连接页作用域） ============ */
 .connect-page {
     height: 100%;
+    display: flex;
+    flex-direction: column;
     /* 显式指定背景，避免深色模式浏览器将未设色的画布渲染为黑色 */
     background: #ffffff;
 
+    .container {
+        flex: 1;
+        min-height: 0;
+        display: flex;
+        flex-direction: column;
+    }
+
     .action-items {
+        flex-shrink: 0;
         padding-right: 30px;
         height: 100px;
         text-align: right;
@@ -58,12 +68,14 @@ body {
     }
 
     .icon-grid {
+        flex: 1;
+        min-height: 0;
         padding: 0 50px;
-        display: flex;
-        flex-wrap: wrap;
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+        justify-items: center;
+        align-content: start;
         gap: 30px;
-        justify-content: flex-start;
-        align-items: center;
         overflow-y: auto;
     }
 
@@ -78,7 +90,7 @@ body {
         font-size: 25px;
         width: 200px;
         height: 150px;
-        border-radius: 15px;
+        border-radius: 8px;
 
         &:hover {
             /* 鼠标移入时的样式 */
@@ -88,8 +100,6 @@ body {
     }
 
     .el-dialog {
-        scale: 0.85;
-
         .el-dialog__body {
             padding: 20px 20px;
         }
@@ -101,7 +111,7 @@ body {
 
     .el-form-item {
         margin-left: 45px;
-        width: 560px;
+        margin-bottom: 22px;
         user-select: none;
     }
 }
