@@ -186,7 +186,7 @@ const ZOOM_STEP = 10
 // 各文档类型的格式配置分开存储
 const COLUMN_STORAGE_PREFIX = 'DbSnap:columnConfig:'
 const FORMAT_STORAGE_PREFIX = 'DbSnap:formatStyle:'
-// 旧版共用配置，仅作为首次读取的兜底，避免已有设置丢失
+// 无类型区分的配置键，仅在对应类型配置缺失时读取，避免已有设置丢失
 const LEGACY_COLUMN_STORAGE_KEY = 'column-config'
 const LEGACY_FORMAT_STORAGE_KEY = 'DbSnap:formatStyle'
 
