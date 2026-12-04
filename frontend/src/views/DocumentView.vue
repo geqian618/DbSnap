@@ -19,10 +19,9 @@
             <div class="topbar-actions">
                 <div class="topbar-search" :class="{focused: searchFocused}">
                     <el-icon class="search-icon" :size="15"><Search/></el-icon>
-                    <input ref="searchInputRef" v-model="filterText" placeholder="搜索数据库、表或字段"
+                    <input v-model="filterText" placeholder="搜索数据库、表或字段"
                            spellcheck="false"
                            @focus="searchFocused = true" @blur="searchFocused = false"/>
-                    <span class="search-kbd">Ctrl K</span>
                 </div>
                 <format-select v-model="documentType"/>
                 <button class="btn btn-outline" type="button" @click="preview(documentType)">预览文档</button>
@@ -197,7 +196,6 @@ const documentType = ref('word')
 const zoom = ref(100)
 const filterText = ref('')
 const searchFocused = ref(false)
-const searchInputRef = ref(null)
 
 const databases = ref([])
 const treeLoading = ref(false)
@@ -796,13 +794,6 @@ function goBack() {
     window.location.href = '/'
 }
 
-function onKeydown(event) {
-    if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'k') {
-        event.preventDefault()
-        searchInputRef.value && searchInputRef.value.focus()
-    }
-}
-
 onMounted(() => {
     loadColumnConfig()
     initFormatStyle()
@@ -814,11 +805,9 @@ onMounted(() => {
         }
     }).catch(() => {
     })
-    document.addEventListener('keydown', onKeydown)
 })
 
 onBeforeUnmount(() => {
-    document.removeEventListener('keydown', onKeydown)
     revokePreviewSrc()
 })
 </script>
