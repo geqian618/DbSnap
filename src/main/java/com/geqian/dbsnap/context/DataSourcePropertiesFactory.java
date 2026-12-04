@@ -1,7 +1,7 @@
 package com.geqian.dbsnap.context;
 
 import com.geqian.dbsnap.DbSnapApplication;
-import com.geqian.dbsnap.annotation.Marker;
+import com.geqian.dbsnap.annotation.NameKey;
 import com.geqian.dbsnap.annotation.PackageScan;
 import com.geqian.dbsnap.properties.AbstractDataSourceProperties;
 import com.geqian.dbsnap.utils.ClassResourceScanner;
@@ -29,7 +29,7 @@ public class DataSourcePropertiesFactory {
 
         ClassResourceScanner classScanner = new ClassResourceScanner();
 
-        Predicate<ClassResourceScanner.ClassResourceWrapper> typeFilter = wrapper -> wrapper.isClass() && AbstractDataSourceProperties.class.isAssignableFrom(wrapper.getType()) && wrapper.isAnnotationPresent(Marker.class);
+        Predicate<ClassResourceScanner.ClassResourceWrapper> typeFilter = wrapper -> wrapper.isClass() && AbstractDataSourceProperties.class.isAssignableFrom(wrapper.getType()) && wrapper.isAnnotationPresent(NameKey.class);
 
         PackageScan packageScan = DbSnapApplication.class.getAnnotation(PackageScan.class);
 
@@ -38,7 +38,7 @@ public class DataSourcePropertiesFactory {
         if (!CollectionUtils.isEmpty(wrappers)) {
             for (ClassResourceScanner.ClassResourceWrapper wrapper : wrappers) {
                 Class<? extends AbstractDataSourceProperties> type = (Class<? extends AbstractDataSourceProperties>) wrapper.getType();
-                Marker marker = type.getAnnotation(Marker.class);
+                NameKey marker = type.getAnnotation(NameKey.class);
                 String key = marker.value();
                 CONNECTION_MAP.put(key, () -> type);
             }

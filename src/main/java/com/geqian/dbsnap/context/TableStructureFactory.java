@@ -1,7 +1,7 @@
 package com.geqian.dbsnap.context;
 
 import com.geqian.dbsnap.DbSnapApplication;
-import com.geqian.dbsnap.annotation.Marker;
+import com.geqian.dbsnap.annotation.NameKey;
 import com.geqian.dbsnap.annotation.PackageScan;
 import com.geqian.dbsnap.entity.DefaultTableStructure;
 import com.geqian.dbsnap.entity.TableStructure;
@@ -30,7 +30,7 @@ public class TableStructureFactory {
 
         ClassResourceScanner classScanner = new ClassResourceScanner();
 
-        Predicate<ClassResourceScanner.ClassResourceWrapper> typeFilter = wrapper -> wrapper.isClass() && TableStructure.class.isAssignableFrom(wrapper.getType()) && wrapper.isAnnotationPresent(Marker.class);
+        Predicate<ClassResourceScanner.ClassResourceWrapper> typeFilter = wrapper -> wrapper.isClass() && TableStructure.class.isAssignableFrom(wrapper.getType()) && wrapper.isAnnotationPresent(NameKey.class);
 
         PackageScan packageScan = DbSnapApplication.class.getAnnotation(PackageScan.class);
 
@@ -39,7 +39,7 @@ public class TableStructureFactory {
         if (!CollectionUtils.isEmpty(wrappers)) {
             for (ClassResourceScanner.ClassResourceWrapper wrapper : wrappers) {
                 Class<? extends TableStructure> type = (Class<? extends TableStructure>) wrapper.getType();
-                Marker marker = type.getAnnotation(Marker.class);
+                NameKey marker = type.getAnnotation(NameKey.class);
                 String key = marker.value();
                 TABLE_STRUCTURE_MAP.put(key.toLowerCase(), () -> type);
             }

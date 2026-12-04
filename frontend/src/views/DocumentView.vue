@@ -30,21 +30,6 @@
                     <el-icon :size="15"><Download/></el-icon>
                     下载文档
                 </button>
-                <el-popover placement="bottom-end" :width="232" trigger="click" popper-class="about-popper">
-                    <template #reference>
-                        <button class="avatar-btn" type="button" title="关于 DbSnap">
-                            <el-icon :size="18"><User/></el-icon>
-                        </button>
-                    </template>
-                    <div class="about-popover">
-                        <div class="about-title">DbSnap <span>v2.4.2</span></div>
-                        <div class="about-desc">数据库表结构文档生成工具</div>
-                        <div class="about-links">
-                            <a href="https://gitee.com/geqian618/DbSnap" target="_blank">Gitee</a>
-                            <a href="https://github.com/geqian618/DBSnap" target="_blank">GitHub</a>
-                        </div>
-                    </div>
-                </el-popover>
             </div>
         </header>
 
@@ -145,7 +130,7 @@
                      element-loading-background="rgba(255, 255, 255, 0.6)">
                     <!-- 文档预览 -->
                     <section class="preview-stage" v-show="activeTab === 'document'">
-                        <div class="preview-empty" v-if="!hasPreview">
+                        <div class="preview-empty" v-if="!hasPreview && !loading">
                             <el-icon :size="44" class="empty-icon"><Document/></el-icon>
                             <p class="empty-title">暂无文档预览</p>
                             <p class="empty-hint">在左侧勾选数据表，点击右上角「预览文档」生成预览</p>
@@ -184,7 +169,7 @@
 <script setup>
 import {computed, nextTick, onBeforeUnmount, onMounted, ref, watch} from 'vue'
 import {ElMessage} from 'element-plus'
-import {Document, Download, Minus, Plus, Refresh, Search, User} from '@element-plus/icons-vue'
+import {Document, Download, Minus, Plus, Refresh, Search} from '@element-plus/icons-vue'
 import {marked} from 'marked'
 import {renderAsync} from 'docx-preview'
 import http, {getDatabases, getDataSourceInfo, getTableColumnInfo, getTables} from '../api'

@@ -1,6 +1,6 @@
 package com.geqian.dbsnap.properties;
 
-import com.geqian.dbsnap.annotation.Marker;
+import com.geqian.dbsnap.annotation.NameKey;
 import com.geqian.dbsnap.constants.DatabaseTypes;
 import lombok.Data;
 
@@ -10,7 +10,7 @@ import lombok.Data;
  * @date 0:22 2026/8/11
  */
 @Data
-@Marker(DatabaseTypes.ORACLE)
+@NameKey(DatabaseTypes.ORACLE)
 public class OracleDataSourceProperties extends AbstractDataSourceProperties {
 
     private String host;

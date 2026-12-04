@@ -1,6 +1,6 @@
 package com.geqian.dbsnap.utils;
 
-import com.geqian.dbsnap.annotation.Marker;
+import com.geqian.dbsnap.annotation.NameKey;
 import org.springframework.core.io.Resource;
 import org.springframework.core.io.support.PathMatchingResourcePatternResolver;
 import org.springframework.core.io.support.ResourcePatternResolver;
@@ -116,7 +116,7 @@ public class ClassResourceScanner {
             return type != null && type.isInterface() && !type.isAnnotation();
         }
 
-        public boolean isAnnotation(Class<Marker> markerClass) {
+        public boolean isAnnotation(Class<NameKey> markerClass) {
             return type != null && type.isAnnotation();
         }
 

@@ -12,6 +12,6 @@ import java.lang.annotation.*;
 @Retention(RetentionPolicy.RUNTIME)
 // 3. (可选) 让该注解能被 javadoc 工具记录
 @Documented
-public @interface Marker {
+public @interface NameKey {
     String value();
 }

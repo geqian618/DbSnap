@@ -1,9 +1,9 @@
 package com.geqian.dbsnap.properties;
 
-import com.geqian.dbsnap.annotation.Marker;
+import com.geqian.dbsnap.annotation.NameKey;
 import com.geqian.dbsnap.constants.DatabaseTypes;
 
-@Marker(DatabaseTypes.SQLSERVER)
+@NameKey(DatabaseTypes.SQLSERVER)
 public class SqlServerDataSourceProperties extends ServerDataSourceProperties {
 
 }
