@@ -38,6 +38,17 @@ body {
     padding: 0;
 }
 
+.admire-popover.el-popover {
+    padding: 0;
+    overflow: hidden;
+}
+
+.admire-popover .admire-image {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
 /* ============ 连接页（样式限定在连接页作用域） ============ */
 .connect-page {
     height: 100%;

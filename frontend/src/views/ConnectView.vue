@@ -13,8 +13,8 @@
                     </a>
                 </el-tooltip>
 
-                <el-popover placement="bottom" width="300" trigger="hover">
-                    <img src="/images/赞赏码.jpg" width="300" alt="赞赏码"/>
+                <el-popover placement="bottom-end" width="300" trigger="hover" popper-class="admire-popover">
+                    <img class="admire-image" src="/images/赞赏码.jpg" alt="赞赏码"/>
                     <template #reference>
                         <img src="/icon/svg/admire.svg" width="35" alt="赞赏"/>
                     </template>
