@@ -1,7 +1,7 @@
 <template>
     <section class="panel-card">
         <header class="panel-card__header">
-            <h3 class="panel-card__title">文档格式</h3>
+            <h3 class="panel-card__title">文档格式设置</h3>
             <button class="text-btn" type="button" @click="$emit('reset')">恢复默认</button>
         </header>
 

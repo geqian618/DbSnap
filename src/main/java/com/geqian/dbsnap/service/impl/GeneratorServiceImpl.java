@@ -317,6 +317,9 @@ public class GeneratorServiceImpl implements GeneratorService {
                     wordBuilder.blankRow();
                 }
                 wordBuilder.blankRow();
+                wordBuilder.blankRow();
+                wordBuilder.blankRow();
+                wordBuilder.blankRow();
             }
         }
         wordBuilder.asOutputStream(outputStream);
@@ -397,6 +400,9 @@ public class GeneratorServiceImpl implements GeneratorService {
                     pdfBuilder.blankRow();
                 }
                 pdfBuilder.blankRow();
+                pdfBuilder.blankRow();
+                pdfBuilder.blankRow();
+                pdfBuilder.blankRow();
             }
         }
         pdfBuilder.build();
@@ -470,6 +476,9 @@ public class GeneratorServiceImpl implements GeneratorService {
                     markDownBuilder.table(tableInfo.getDataList(), MarkDownStyle.CellAlignment.LEFT);
                     markDownBuilder.blankRow();
                 }
+                markDownBuilder.blankRow();
+                markDownBuilder.blankRow();
+                markDownBuilder.blankRow();
                 markDownBuilder.blankRow();
                 markDownBuilder.blankRow();
             }
@@ -547,6 +556,9 @@ public class GeneratorServiceImpl implements GeneratorService {
                     htmlBuilder.table(tableInfo.getDataList());
                     htmlBuilder.blankRow().blankRow();
                 }
+                htmlBuilder.blankRow();
+                htmlBuilder.blankRow();
+                htmlBuilder.blankRow();
                 htmlBuilder.blankRow();
                 htmlBuilder.blankRow();
                 htmlBuilder.blankRow();

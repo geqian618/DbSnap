@@ -2,7 +2,7 @@
     <section class="panel-card">
         <header class="panel-card__header">
             <div class="panel-card__heading">
-                <h3 class="panel-card__title">表格列编辑</h3>
+                <h3 class="panel-card__title">表格列设置</h3>
                 <p class="panel-card__desc">勾选的列会出现在文档表格中，拖拽可调整顺序</p>
             </div>
             <button class="text-btn" type="button" @click="$emit('reset')">恢复默认</button>

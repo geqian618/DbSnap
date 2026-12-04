@@ -19,7 +19,7 @@
             <div class="topbar-actions">
                 <div class="topbar-search" :class="{focused: searchFocused}">
                     <el-icon class="search-icon" :size="15"><Search/></el-icon>
-                    <input v-model="filterText" placeholder="搜索数据库、表或字段"
+                    <input v-model="filterText" placeholder="搜索数据库或表"
                            spellcheck="false"
                            @focus="searchFocused = true" @blur="searchFocused = false"/>
                 </div>
@@ -151,13 +151,13 @@
 
                     <!-- 格式设置 / 表格列编辑 -->
                     <section class="panel-scroll" v-show="activeTab === 'format'">
-                        <format-panel :format-style="formatStyle"
-                                      @reset="resetFormatStyle"/>
-
                         <column-panel :all-columns="allColumns"
                                       :default-columns="defaultColumns"
                                       :placeholder-map="placeholderMap"
                                       @reset="reloadColumns"/>
+
+                        <format-panel :format-style="formatStyle"
+                                      @reset="resetFormatStyle"/>
                     </section>
                 </div>
             </main>
@@ -188,11 +188,18 @@ const ASIDE_MAX_WIDTH = 520
 const ZOOM_MIN = 50
 const ZOOM_MAX = 150
 const ZOOM_STEP = 10
+// 各文档类型的格式配置分开存储
+const COLUMN_STORAGE_PREFIX = 'DbSnap:columnConfig:'
+const FORMAT_STORAGE_PREFIX = 'DbSnap:formatStyle:'
+// 旧版共用配置，仅作为首次读取的兜底，避免已有设置丢失
+const LEGACY_COLUMN_STORAGE_KEY = 'column-config'
+const LEGACY_FORMAT_STORAGE_KEY = 'DbSnap:formatStyle'
 
 const loading = ref(false)
 const loadingMessage = ref('')
 const activeTab = ref('document')
-const documentType = ref('word')
+const storedDocumentType = localStorage.getItem(DOCUMENT_TYPE_STORAGE_KEY)
+const documentType = ref(DOCUMENT_TYPES.some(item => item.type === storedDocumentType) ? storedDocumentType : 'word')
 const zoom = ref(100)
 const filterText = ref('')
 const searchFocused = ref(false)
@@ -395,13 +402,10 @@ function toggleExpand(db) {
     }
 }
 
-async function toggleDb(db, checked, expand = true) {
+async function toggleDb(db, checked) {
     db.checked = checked
     db.indeterminate = false
     if (checked) {
-        if (expand) {
-            db.expanded = true
-        }
         await ensureTables(db)
     }
     ;(db.tables || []).forEach(table => {
@@ -429,7 +433,7 @@ async function toggleSelectAll() {
     treeLoading.value = true
     try {
         // 全选需要逐库加载表结构，并发执行
-        await Promise.all(databases.value.map(db => toggleDb(db, target, false)))
+        await Promise.all(databases.value.map(db => toggleDb(db, target)))
     } finally {
         treeLoading.value = false
     }
@@ -461,8 +465,16 @@ function startResize(event) {
 
 // ==================== 列配置 ====================
 
+function columnStorageKey() {
+    return COLUMN_STORAGE_PREFIX + documentType.value
+}
+
+function formatStorageKey() {
+    return FORMAT_STORAGE_PREFIX + documentType.value
+}
+
 function loadColumnConfig() {
-    const configStr = localStorage.getItem('column-config')
+    const configStr = localStorage.getItem(columnStorageKey()) || localStorage.getItem(LEGACY_COLUMN_STORAGE_KEY)
     if (configStr) {
         try {
             const config = JSON.parse(configStr)
@@ -493,7 +505,7 @@ function getTableColumns() {
 }
 
 function saveColumnConfig() {
-    localStorage.setItem('column-config', JSON.stringify({
+    localStorage.setItem(columnStorageKey(), JSON.stringify({
         allColumns: allColumns.value,
         defaultColumns: defaultColumns.value
     }))
@@ -517,7 +529,8 @@ function reloadColumns() {
 function initFormatStyle() {
     let saved = null
     try {
-        saved = JSON.parse(localStorage.getItem('DbSnap:formatStyle'))
+        const raw = localStorage.getItem(formatStorageKey()) || localStorage.getItem(LEGACY_FORMAT_STORAGE_KEY)
+        saved = raw ? JSON.parse(raw) : null
     } catch (e) {
         saved = null
     }
@@ -538,7 +551,7 @@ function mergeFormatStyle(saved) {
 
 // 格式配置即时生效：编辑后自动持久化
 watch(formatStyle, () => {
-    localStorage.setItem('DbSnap:formatStyle', JSON.stringify(formatStyle.value))
+    localStorage.setItem(formatStorageKey(), JSON.stringify(formatStyle.value))
 }, {deep: true})
 
 function resetFormatStyle() {
@@ -546,10 +559,11 @@ function resetFormatStyle() {
     showMessage('success', '已恢复默认格式')
 }
 
-function initDocumentType() {
-    const saved = localStorage.getItem(DOCUMENT_TYPE_STORAGE_KEY)
-    documentType.value = DOCUMENT_TYPES.some(item => item.type === saved) ? saved : 'word'
-}
+// 切换文档类型时，加载该类型独立的列配置与格式配置
+watch(documentType, () => {
+    loadColumnConfig()
+    initFormatStyle()
+})
 
 // ==================== 预览 / 下载 ====================
 
@@ -829,7 +843,6 @@ function goBack() {
 onMounted(() => {
     loadColumnConfig()
     initFormatStyle()
-    initDocumentType()
     loadDatabases()
     getDataSourceInfo().then(res => {
         if (res.data.code === 200) {
