@@ -31,3 +31,9 @@ build/
 
 ### VS Code ###
 .vscode/
+
+### 前端构建产物（由 frontend 构建生成，packaging 时自动产出，不要提交 ###
+### 提交后会与 assets 目录失配，导致打包后页面白屏 ###
+/src/main/resources/static/index.html
+/src/main/resources/static/assets/
+

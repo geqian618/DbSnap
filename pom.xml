@@ -15,6 +15,10 @@
     <description>DbSnap</description>
     <properties>
         <java.version>8</java.version>
+        <!-- 打包时是否自动构建前端产物；离线/无 node 环境可用 -Dfrontend.skip=true 跳过 -->
+        <frontend.skip>false</frontend.skip>
+        <!-- node 可执行文件，未配置 PATH 时可写成绝对路径，如 D:/nodejs/node.exe -->
+        <frontend.node>node</frontend.node>
     </properties>
     <dependencies>
 
@@ -121,6 +125,34 @@
 
     <build>
         <plugins>
+            <!--
+              打包前自动构建前端：保证 jar 内的 index.html 与 assets/ 始终是同一次构建的产物。
+              直接调用 node 执行 vite，避免 Windows 下 npm.cmd 无法被 ProcessBuilder 直接启动的问题。
+              首次使用需先在 frontend 目录执行 npm install；无 node 环境可加 -Dfrontend.skip=true。
+            -->
+            <plugin>
+                <groupId>org.codehaus.mojo</groupId>
+                <artifactId>exec-maven-plugin</artifactId>
+                <version>3.1.0</version>
+                <executions>
+                    <execution>
+                        <id>build-frontend</id>
+                        <phase>generate-resources</phase>
+                        <goals>
+                            <goal>exec</goal>
+                        </goals>
+                        <configuration>
+                            <skip>${frontend.skip}</skip>
+                            <executable>${frontend.node}</executable>
+                            <workingDirectory>${project.basedir}/frontend</workingDirectory>
+                            <arguments>
+                                <argument>node_modules/vite/bin/vite.js</argument>
+                                <argument>build</argument>
+                            </arguments>
+                        </configuration>
+                    </execution>
+                </executions>
+            </plugin>
             <plugin>
                 <groupId>org.springframework.boot</groupId>
                 <artifactId>spring-boot-maven-plugin</artifactId>
