@@ -20,7 +20,7 @@
                             <span>微信扫一扫</span>
                         </div>
                         <div class="admire-item">
-                            <img class="admire-image" src="/images/支付宝赞赏码.png" alt="支付宝赞赏码"/>
+                            <img class="admire-image" src="/images/支付宝.png" alt="支付宝赞赏码"/>
                             <span>支付宝扫一扫</span>
                         </div>
                     </div>
