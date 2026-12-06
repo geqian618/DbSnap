@@ -4,28 +4,23 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
+import org.springframework.boot.web.context.WebServerInitializedEvent;
 import org.springframework.context.ApplicationListener;
-import org.springframework.context.event.ContextRefreshedEvent;
 import org.springframework.stereotype.Component;
 
 import java.awt.*;
 import java.io.IOException;
-import java.net.InetAddress;
 import java.net.URI;
 import java.net.URISyntaxException;
-import java.net.UnknownHostException;
 
 /**
  * @author Administrator
  */
 @Component
 @ConditionalOnProperty(prefix = "spring.application.start.open-browser", name = "enable", havingValue = "true")
-public class OpenBrowserActuator implements ApplicationListener<ContextRefreshedEvent> {
+public class OpenBrowserActuator implements ApplicationListener<WebServerInitializedEvent> {
 
     private final Logger log = LoggerFactory.getLogger(OpenBrowserActuator.class);
-
-    @Value("${server.port}")
-    private String port;
 
     @Value("${server.servlet.context-path:}")
     private String contextPath;
@@ -34,16 +29,13 @@ public class OpenBrowserActuator implements ApplicationListener<ContextRefreshed
     private String accessUrl;
 
     @Override
-    public void onApplicationEvent(ContextRefreshedEvent event) {
-        try {
-            String url = accessUrl.isEmpty()
-                    ? "http://" + getNetworkIp() + ":" + port + contextPath
-                    : accessUrl;
-            // 在 Spring Boot 应用启动后自动打开浏览器访问 url
-            openBrowser(url);
-        } catch (UnknownHostException e) {
-            log.error("获取服务网络ip地址时发生异常", e);
-        }
+    public void onApplicationEvent(WebServerInitializedEvent event) {
+        // 使用本机地址，避免局域网 IP 不可达或经过系统代理
+        String url = accessUrl.isEmpty()
+                ? "http://127.0.0.1:" + event.getWebServer().getPort() + contextPath
+                : accessUrl;
+        // 在 Spring Boot 应用启动后自动打开浏览器访问 url
+        openBrowser(url);
     }
 
     /**
@@ -78,27 +70,6 @@ public class OpenBrowserActuator implements ApplicationListener<ContextRefreshed
             // 其他情况，输出无法打开浏览器的信息
             log.error("项目启动打开浏览器发生异常", e);
         }
-    }
-
-
-    /**
-     * 网络 ip
-     *
-     * @return
-     * @throws UnknownHostException
-     */
-    private String getNetworkIp() throws UnknownHostException {
-        InetAddress inetAddress = InetAddress.getLocalHost();
-        if (inetAddress.isLoopbackAddress()) {
-            // 如果本地IP是环回地址，则获取第一个非环回地址
-            InetAddress[] allAddresses = InetAddress.getAllByName(inetAddress.getHostName());
-            for (InetAddress address : allAddresses) {
-                if (!address.isLoopbackAddress()) {
-                    return address.getHostAddress();
-                }
-            }
-        }
-        return inetAddress.getHostAddress();
     }
 
 }
