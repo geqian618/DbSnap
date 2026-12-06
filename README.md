@@ -353,7 +353,18 @@ public class MySQLInterceptor implements ResultSetInterceptor<TableStructure> {
 
 
 ## 赞赏
-<img src="src/main/resources/static/images/赞赏码.jpg" alt="赞赏码" width="300">
+<table align="center">
+  <tr>
+    <td align="center">
+      <img src="src/main/resources/static/images/赞赏码.jpg" alt="微信赞赏码" height="260">
+      <br>微信扫一扫
+    </td>
+    <td align="center">
+      <img src="src/main/resources/static/images/支付宝.png" alt="支付宝赞赏码" height="260">
+      <br>支付宝扫一扫
+    </td>
+  </tr>
+</table>
 <br>
 <br>
 
