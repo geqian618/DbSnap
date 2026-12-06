@@ -1,8 +1,6 @@
-<p align="center" style="margin: 0; line-height: 0;">
-  <img src="src/main/resources/static/icon/icon.png" alt="DbSnap" width="120" height="120"/>
-</p>
-
-<h1 align="center" style="margin: 0 0 18px; padding: 0; border: none; font-size: 36px; font-weight: bold; line-height: 1.2;">DbSnap</h1>
+<h1 align="center">
+  <img src="src/main/resources/static/icon/icon.png" alt="DbSnap" width="120" height="120"><br>DbSnap
+</h1>
 
 ![SpringBoot 2.4.2](https://img.shields.io/badge/SpringBoot-2.4.2-blue)
 ![Vue 3](https://img.shields.io/badge/VUE-3-blue)
