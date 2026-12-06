@@ -1,5 +1,5 @@
 <h1 align="center">
-  <img src="src/main/resources/static/icon/icon.png" alt="DbSnap" width="150" height="150"><br>DbSnap
+  <img src="src/main/resources/static/icon/icon.png" alt="DbSnap" width="120" height="120"><br>DbSnap
 </h1>
 
 <div align="center">&nbsp;</div>
