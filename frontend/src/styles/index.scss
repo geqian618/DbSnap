@@ -39,14 +39,33 @@ body {
 }
 
 .admire-popover.el-popover {
-    padding: 0;
+    padding: 10px;
     overflow: hidden;
+}
+
+.admire-popover .admire-images {
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 24px;
+}
+
+.admire-popover .admire-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    font-size: 13px;
+    color: #606266;
 }
 
 .admire-popover .admire-image {
     display: block;
-    width: 100%;
-    height: auto;
+    width: 200px;
+    height: 260px;
+    object-fit: cover;
+    border: 1px solid #dcdfe6;
+    border-radius: 4px;
 }
 
 /* ============ 连接页（样式限定在连接页作用域） ============ */

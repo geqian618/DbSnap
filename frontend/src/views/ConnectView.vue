@@ -13,8 +13,17 @@
                     </a>
                 </el-tooltip>
 
-                <el-popover placement="bottom-end" width="300" trigger="hover" popper-class="admire-popover">
-                    <img class="admire-image" src="/images/赞赏码.jpg" alt="赞赏码"/>
+                <el-popover placement="bottom-end" width="470" trigger="hover" popper-class="admire-popover">
+                    <div class="admire-images">
+                        <div class="admire-item">
+                            <img class="admire-image" src="/images/赞赏码.jpg" alt="微信赞赏码"/>
+                            <span>微信扫一扫</span>
+                        </div>
+                        <div class="admire-item">
+                            <img class="admire-image" src="/images/支付宝赞赏码.png" alt="支付宝赞赏码"/>
+                            <span>支付宝扫一扫</span>
+                        </div>
+                    </div>
                     <template #reference>
                         <img src="/icon/svg/admire.svg" width="35" alt="赞赏"/>
                     </template>

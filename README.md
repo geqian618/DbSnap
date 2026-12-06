@@ -1,8 +1,11 @@
-<h1 align="center" style="margin: 30px 0 30px; font-weight: bold;">DbSnap</h1>
+<h1 align="center" style="margin: 30px 0 30px; font-weight: bold;">
+  <img src="src/main/resources/static/icon/icon.png" alt="DbSnap" width="48"/><br/>
+  DbSnap
+</h1>
 
 ![SpringBoot 2.4.2](https://img.shields.io/badge/SpringBoot-2.4.2-blue)
-![Vue 2](https://img.shields.io/badge/VUE-2-blue)
-![element ui](https://img.shields.io/badge/ElementUI--blue)
+![Vue 3](https://img.shields.io/badge/VUE-3-blue)
+![Element Plus](https://img.shields.io/badge/ElementPlus--blue)
 ![MySQL 8](https://img.shields.io/badge/MySQL-8-blue)
 ![Oracle 11g](https://img.shields.io/badge/Oracle-11g-blue)
 ![PostgreSQL](https://img.shields.io/badge/PostgreSQL--blue)
@@ -18,25 +21,25 @@
 
 ## 简介
 
-一个简单易用且高效的数据库表结构文档导出工具，让编写数据库表结构文档变得十分简单 ！！！
+DbSnap 是一款简单易用、高效的数据库表结构文档导出工具，让编写数据库表结构文档变得十分轻松。
 <br>
 
 ## 开发缘由
 
-在工作中编写开发文档时，通常会涉及到数据库表结构这个部分。最开始使用各类文档编辑软件新建表格，然后逐个复制和粘贴内容，屏幕来回切换到头昏眼花，CV 操作到手抽筋，不注意还可能看错数据或填写表格时填错数据。之前也有尝试过编码 + 修改配置文件的方式，但是在更改数据库连接信息、导出哪些表及列信息时需要手动修改配置文件，使用起来并不是很方便。于是就萌生了开发该项目的想法，以简化数据库文档的编写。
+编写开发文档时，数据库表结构往往是必不可少的一部分。以往我习惯用文档编辑软件新建表格，再逐项复制粘贴，频繁切换窗口既耗费时间，也容易看错或填错数据。我也尝试过“编码 + 修改配置文件”的方式，但每次调整数据库连接信息或导出范围都要手动修改配置，使用起来并不方便。于是我开发了 DbSnap，用更直观的方式简化数据库文档的编写。
 <br>
 
 ## 技术栈
 
 ### 后端
-- 核心框架：Spring Boot —— 提供便捷的配置与自动装配能力，快速构建稳健的微服务应用。
+- 核心框架：Spring Boot —— 简化配置与自动装配，快速构建稳定的 Web 应用。
 - 文档生成：
-  - Apache POI —— 用于编写和生成 Word 文档
-  - iTextPDF —— 用于编写和生成 PDF 文档
+  - Apache POI —— 用于生成 Word 文档
+  - iTextPDF —— 用于生成 PDF 文档
 
 ### 前端
-- 核心框架：Vue 2 —— 轻量高效，提供响应式数据绑定与组件化开发模式。
-- UI 组件库：Element UI —— 丰富的组件集合，助力快速搭建前端界面。
+- 核心框架：Vue 3 —— 轻量高效，提供响应式数据绑定与组件化开发能力。
+- UI 组件库：Element Plus —— 组件丰富，助力快速搭建前端界面。
 <br>
 
 ## 优势
@@ -69,10 +72,10 @@
 - HTML
 <br>
 
-## 项目演示
+## 演示样图
 
-**1. 创建数据库连接**
-![image-20230719021014570](src/main/resources/static/images/创建数据库连接.png)
+**1. 选择数据库**
+![image-20230719021014570](src/main/resources/static/images/选择数据库.png)
 <br>
 <br>
 
@@ -81,8 +84,8 @@
 <br>
 <br>
 
-**3. 文档格式**
-![image-20230719021014570](src/main/resources/static/images/文档格式.png)
+**3. 文档格式设置**
+![image-20230719021014570](src/main/resources/static/images/文档格式设置.png)
 
 - ① ${databaseName} 数据库名称
 - ② ${tableName} 表名称
@@ -94,37 +97,32 @@
 <br>
 <br>
 
-**4. 文档预览**
-![image-20230719021014570](src/main/resources/static/images/文档预览.png)
+**4. 表格列设置**
+![image-20230719021014570](src/main/resources/static/images/表格列设置.png)
 <br>
 <br>
 
-**5. 表格列编辑**
-![image-20230719013433699](src/main/resources/static/images/表格列编辑.png)  
+**5.  Word 文档预览**
+![image-20230719013433699](src/main/resources/static/images/预览Word文档.png)  
 <br>
 <br>
 
-**6. 下载pdf文档（示例）**
+**6. PDF 文档预览**
 
-![image-20230719013337074](src/main/resources/static/images/pdf文档.png)
+![image-20230719013337074](src/main/resources/static/images/预览PDF文档.png)
 <br>
 <br>
 
-**7. 下载word文档（示例）**
+**7.  Markdown 文档预览**
 
-![image-20230719013403179](src/main/resources/static/images/word文档.png)  
+![image-20230719013403179](src/main/resources/static/images/预览Markdown文档.png)  
 <br>
 <br>
 
-**8. 下载markdown文档（示例）**
+**8. HTML 文档预览**
 
-![image-20230719013403179](src/main/resources/static/images/markdown文档.png)  
-<br>
-<br>
+![image-20230719013403179](src/main/resources/static/images/预览HTML文档.png)  
 
-**9. 下载HTML文档（示例）**
-
-![image-20230719013403179](src/main/resources/static/images/html文档.png)  
 <br>
 <br>
 
