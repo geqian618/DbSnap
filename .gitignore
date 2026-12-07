@@ -36,4 +36,5 @@ build/
 ### 提交后会与 assets 目录失配，导致打包后页面白屏 ###
 /src/main/resources/static/index.html
 /src/main/resources/static/assets/
+/src/main/resources/static/icon/
 

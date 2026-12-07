@@ -4,7 +4,7 @@
         <header class="topbar unselectable">
             <div class="topbar-brand" title="返回连接页" @click="goBack">
                 <span class="brand-logo">
-                    <img src="/icon/icon.png" alt=""/>
+                    <img src="/icon/icon.svg" alt=""/>
                 </span>
                 <span class="brand-name">DbSnap</span>
                 <span class="brand-divider"></span>
