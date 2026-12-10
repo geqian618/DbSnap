@@ -188,19 +188,22 @@ database:
 
 #### 3. 定义表结构实体类
 在 entity 目录下创建 TableStructure 实现类，以 MySQL 为例：
+
 ```java
+import com.geqian.dbsnap.annotation.NameKey;
+
 @Data
-@Marker("MySQL")
+@NameKey("MySQL")
 public class MySQLTableStructure extends TableStructure {
 
-    @TableField(value = "键类型", order = 6, exclude = true, enums = {"PRI->主键", "UNI->唯一键"})
-    private String columnKey;
+  @TableField(value = "键类型", order = 6, exclude = true, enums = {"PRI->主键", "UNI->唯一键"})
+  private String columnKey;
 
-    @TableField(value = "长度", order = 7, exclude = true, enums = "null-> ")
-    private Long length;
+  @TableField(value = "长度", order = 7, exclude = true, enums = "null-> ")
+  private Long length;
 
-    @TableField(value = "额外", order = 8, exclude = true)
-    private String extra;
+  @TableField(value = "额外", order = 8, exclude = true)
+  private String extra;
 
 }
 ```
@@ -272,8 +275,11 @@ public abstract class TableStructure implements WordTableInterceptor, PDFTableIn
 <br>
 
 #### 5. 编写数据库连接信息接收类
+
 ```java
-@Marker(DatabaseTypes.MYSQL)
+import com.geqian.dbsnap.annotation.NameKey;
+
+@NameKey(DatabaseTypes.MYSQL)
 public class MySQLDataSourceProperties extends ServerDataSourceProperties {
   //@Override
   //public String buildUrl(String url) {
