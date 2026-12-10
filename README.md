@@ -193,7 +193,7 @@ database:
 import com.geqian.dbsnap.annotation.NameKey;
 
 @Data
-@NameKey("MySQL")
+@NameKey(DatabaseTypes.MYSQL)
 public class MySQLTableStructure extends TableStructure {
 
   @TableField(value = "键类型", order = 6, exclude = true, enums = {"PRI->主键", "UNI->唯一键"})
